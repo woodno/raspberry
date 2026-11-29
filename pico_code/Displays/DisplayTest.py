@@ -17,16 +17,21 @@
 # Important Hardware Note (J1 Jumper)
 # 
 # • Look at the small J1 solder jumper near the GND and CS pins on your board.
-# • In your photo, J1 is bridged with solder. This bypasses the onboard 3.3V voltage regulator so the display runs directly off a 3.3V supply—which is ideal for the Pico. Make sure you power VCC from the Pico's 3V3 pin, not the 5V VBUS pin.
+# • In your photo, J1 is bridged with solder.
+#   This bypasses the onboard 3.3V voltage regulator so the display
+#   runs directly off a 3.3V supply—which is ideal for the Pico.
+#   Make sure you power VCC from the Pico's 3V3 pin, not the 5V VBUS pin.
 
 from machine import SPI, Pin
 from ST7735 import TFT, TFTColor
 import time
-
+from sysfont import sysfont
+print("running dispay test")
 # Initialize SPI0 (SCK=GP18, MOSI=GP19)
 spi = SPI(0, baudrate=20000000, polarity=0, phase=0, sck=Pin(18), mosi=Pin(19))
 
 # Initialize TFT(spi, aDC, aReset, aCS)
+#TFT stands for thin film transistor
 tft = TFT(spi, 16, 20, 17)
 tft.initr()
 tft.rgb(True)
@@ -35,7 +40,7 @@ tft.rgb(True)
 tft.fill(TFT.BLACK)
 tft.rect((0, 0), (128, 128), TFT.GREEN)
 tft.fillrect((20, 20), (88, 40), TFT.BLUE)
-tft.text((28, 36), "Pico Ready!", TFT.WHITE, 1)
+tft.text((28, 36), "Pico Ready!", TFT.WHITE,sysfont, 1)
 # tft.line((x_start, y_start), (x_end, y_end), color)
 tft.line((0, 0), (127, 127), TFT.RED)
 # Horizontal line: tft.hline((x_start, y_start), length, color)
