@@ -23,7 +23,7 @@ wifi_password = x["wifi_password"]
 mqtt_host = x["mqtt_host"]
 mqtt_username = x["mqtt_username"]  # Your Adafruit IO username
 mqtt_password = x["mqtt_password"]  # Adafruit IO Key
-mqtt_receive_topic = x["mqtt_receive_topic"]  # The MQTT topic for your Adafruit IO Feed username/feeds/topic
+mqtt_receive_topic = x["mqtt_direction_topic"]  # The MQTT topic for your Adafruit IO Feed username/feeds/topic
 
 
 # Connect to WiFi

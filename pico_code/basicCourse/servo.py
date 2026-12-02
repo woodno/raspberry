@@ -22,6 +22,9 @@ def getPWMFromPercentage(percentage):
     print ("My PWM_value is", PWM_value)
     return PWM_value
 #expected inputs are -90 to 90
+#On our device this only puts out about 90degrees turn
+#We need 180
+#Need to play with the figures to get 180
 def pwmPercFromDegree (degree):
     if degree < -90 or degree > 90:
        raise Exception ("Input out of range")
