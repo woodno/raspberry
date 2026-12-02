@@ -1,5 +1,10 @@
+#What is a byte literal
+#You can see here...
+#https://share.google/aimode/soFiZKbcdVgiLSFGv
 msg = b'50'
 print (msg)
+print(msg[0])
+print(msg[1])
 #Uncomment the next line to show
 #that msg is not a string
 #print (msg + 'text')
@@ -7,24 +12,13 @@ print (msg)
 #show msg is not an int but a byte
 #print (3 + msg)
 
+#This says interpret the byte literal into a number
 num = int (msg)
-#This tells the system how to
-#interpret a byte into a string.
-#essentially the next line says
-#the byte value of 50 (00110010)
-#turn it into a string using utf-8 encoding
-
+print (num + 2)
+#This tells the interpreter to take the byte literal and turn it into
+#a normal string.  This will work so long as you are not using
+#complex characters like chinese script
 numStr = msg.decode("utf-8")
-# Now the byte 50 is turned into
-# • Character '5':
-# 	• Hexadecimal: 0x35
-# 	• Decimal: 53
-# 	• Binary: 00110101
-# • Character '0':
-# 	• Hexadecimal: 0x30
-# 	• Decimal: 48
-# 	• Binary: 00110000
-#According to the rules of a lookup table
+
 print (numStr)
-num = int(numStr)
-print (num + 7)
+
