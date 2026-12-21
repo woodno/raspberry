@@ -38,7 +38,7 @@ print("Connected to WiFi")
 
 # Enter a random ID for this MQTT Client
 # It needs to be globally unique across all of Adafruit IO.
-mqtt_client_id = "somethingreallyrandomandunique123"
+mqtt_client_id = "noelsomethingreallyrandomandunique123"
 
 # Initialize our MQTTClient and connect to the MQTT server
 mqtt_client = MQTTClient(

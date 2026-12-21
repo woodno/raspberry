@@ -2,7 +2,7 @@
 #Two 0.5 sec onboard led blinks tell you the power is on
 #Wait till the red GPS module onboard led blinks
 #Then you can start recording
-#Push and hold the button till you get a 0.1 sec
+#Push and hold the button till you get a 1 sec
 #Blink on the onboard led
 #This tells you the recording to the SDCard has started.
 #Before powering off always push and hold the button to end the
@@ -27,7 +27,8 @@ import sdcard, uos
 BUTTON_PIN = 16
 PRESSED = 0
 NOT_PRESSED = 1
-SLEEP_TIME = 0.1
+SLEEP_TIME = 1
+FILENAMEPREFIX = "U3AGPSRecord"
 
 #Set up all the hardware connections
 button = machine.Pin(BUTTON_PIN, machine.Pin.IN, machine.Pin.PULL_UP)
@@ -62,11 +63,7 @@ cs = Pin(13)
 sd = sdcard.SDCard(spi, cs)
 uos.mount(sd, '/sd')
 
-#TODO Set the Real Time Clock to the correct time and date to
-# Get the correct modified date on the file
-#Use code in SetPicoClock.py
-#Hold off the initialization until a datetime has been
-#picked up from the gps
+
 def initilizeFile(): 
     timeStr = str (time.time())
     output = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
@@ -76,7 +73,7 @@ def initilizeFile():
     output += "<trk>\n"
     output += "<name>Record Track " + timeStr + "</name>\n"
     output += "<trkseg>\n"
-    with open('/sd/testData'+timeStr+'.gpx', "w") as f:
+    with open('/sd/'+ FILENAMEPREFIX + timeStr+'.gpx', "w") as f:
         f.write(output)
     return timeStr
 
@@ -87,7 +84,7 @@ def recordTrackPoint(timeStr):
         print("Has fix ", gps_data.has_fix, "lat ", gps_data.latitude, "lon ",
           gps_data.longitude, "ele ", gps_data.altitude, "time ", gps_data.time,
           "Date ", gps_data.date, "Speed_Knots ", gps_data.speed_knots  )
-        with open('/sd/testData'+timeStr+'.gpx', "a") as f:
+        with open('/sd/' + FILENAMEPREFIX + timeStr +'.gpx', "a") as f:
             f.write("<trkpt lat=\""+ str(gps_data.latitude) + "\" lon=\""
                     + str(gps_data.longitude) +"\">\n")
             f.write("<ele>"+ str(gps_data.altitude) + "</ele>\n")
@@ -96,7 +93,7 @@ def recordTrackPoint(timeStr):
                     + dateSplit[0] + "T" + gps_data.time +"Z</time>\n")
             f.write("</trkpt>\n")
 def closeFile(timeStr):
-    with open('/sd/testData'+timeStr+'.gpx', "a") as f:
+    with open('/sd/' + FILENAMEPREFIX + timeStr +'.gpx', "a") as f:
         f.write ("</trkseg>\n")
         f.write ("</trk>\n")
         f.write ("</gpx>")
@@ -108,8 +105,7 @@ isLedOn = False
 
 
 isTriggerReset = True
-#TODO Set a variable to hold when the
-#first fix is achieved
+
 isFirstGPSFixReceived = False
 while not isFirstGPSFixReceived:
     gps_data = gps.get_data()

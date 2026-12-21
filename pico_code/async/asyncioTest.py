@@ -27,30 +27,32 @@ async def say_after(delay, what):
 #     printTimeNow()
 #     await say_after(2, 'hello')
 #     await say_after(2, 'world')
-#     year, month, day, hour, minute, second, _, _ = time.localtime()
-# 
+#     
 #     printTimeNow()
-    #print(f"finished at {time.strftime('%X')}")
+#     #print(f"finished at {time.strftime('%X')}")
 
 
 #Example 2  Create Task allows functions to run concurrently
 #Because of the await order task1 is always finished before task 2
-# Note it runs in two seconds now
-# async def main():
-#     task1 = asyncio.create_task(
-#         say_after(2, 'hello'))
-# 
-#     task2 = asyncio.create_task(
-#         say_after(2, 'world'))
-# 
-#     print(f"started at {time.strftime('%X')}")
-# 
-#     # Wait until both tasks are completed (should take
-#     # around 2 seconds.)
-#     await task1
-#     await task2
-# 
-#     print(f"finished at {time.strftime('%X')}")
+#Note it runs in two seconds now
+async def main():
+    printTimeNow()
+    task1 = asyncio.create_task(
+        say_after(2, 'hello'))
+    printTimeNow()
+
+    task2 = asyncio.create_task(
+        say_after(2, 'world'))
+    printTimeNow()
+
+    #print(f"started at {time.strftime('%X')}")
+
+    # Wait until both tasks are completed (should take
+    # around 2 seconds.)
+    await task1
+    await task2
+
+    #print(f"finished at {time.strftime('%X')}")
 
 
 #Example 3 This example shows that task1 and task2
@@ -71,18 +73,18 @@ async def say_after(delay, what):
 
 #Example 4 This example does allow task1 and task2 to be called
 #In this case you can't be sure what task finishes first
-async def main():
-    task1 = asyncio.create_task(
-        say_after(2, 'hello'))
-
-    task2 = asyncio.create_task(
-        say_after(2, 'world'))
-
-    #print(f"started at {time.strftime('%X')}")
-    printTimeNow()
-
-    await asyncio.sleep(4)
-    printTimeNow()
+# async def main():
+#     task1 = asyncio.create_task(
+#         say_after(2, 'hello'))
+# 
+#     task2 = asyncio.create_task(
+#         say_after(2, 'world'))
+# 
+#     #print(f"started at {time.strftime('%X')}")
+#     printTimeNow()
+# 
+#     await asyncio.sleep(4)
+#     printTimeNow()
 
     
     #print(f"finished at {time.strftime('%X')}")
